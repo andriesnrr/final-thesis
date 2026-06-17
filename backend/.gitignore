@@ -1,0 +1,22 @@
+# env & secrets
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# ML Models (terlalu besar untuk git)
+app/ml/models/*.onnx
+app/ml/models/*.pkl
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log

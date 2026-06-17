@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe - Sistem Presensi Face Recognition UISI</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 40px;
+        }
+
+        .wireframe-wrapper {
+            margin-bottom: 60px;
+        }
+
+        .wireframe-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 12px;
+        }
+
+        .wireframe {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            position: relative;
+        }
+
+        .wireframe-label {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .wireframe-desc {
+            font-size: 13px;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        .download-btn {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .download-btn:active {
+            transform: scale(0.97);
+        }
+
+        .download-btn.downloading {
+            background: #9ca3af;
+            cursor: wait;
+        }
+
+        .download-all-bar {
+            background: white;
+            border: 2px solid #3b82f6;
+            border-radius: 12px;
+            padding: 16px 24px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .download-all-bar p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .download-all-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .download-all-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Wireframe drawing styles */
+        .wf-rect {
+            border: 1.5px solid #bbb;
+            border-radius: 6px;
+            background: #f9f9f9;
+        }
+
+        .wf-rect-dark {
+            border: 1.5px solid #999;
+            border-radius: 6px;
+            background: #e8e8e8;
+        }
+
+        .wf-rect-blue {
+            border: 1.5px dashed #90b8f8;
+            border-radius: 6px;
+            background: #f0f6ff;
+        }
+
+        .wf-rect-green {
+            border: 1.5px dashed #86efac;
+            border-radius: 6px;
+            background: #f0fdf4;
+        }
+
+        .wf-rect-red {
+            border: 1.5px dashed #fca5a5;
+            border-radius: 6px;
+            background: #fef2f2;
+        }
+
+        .wf-text {
+            color: #666;
+            font-size: 11px;
+        }
+
+        .wf-text-bold {
+            color: #333;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .wf-line {
+            border-top: 1.5px solid #ddd;
+        }
+
+        .wf-circle {
+            border-radius: 50%;
+            border: 1.5px solid #bbb;
+            background: #f0f0f0;
+        }
+
+        .wf-btn {
+            border: 2px solid #90b8f8;
+            border-radius: 8px;
+            background: #e8f0fe;
+            text-align: center;
+            color: #3b6fd4;
+            font-weight: 600;
+            font-size: 12px;
+            padding: 10px;
+            cursor: default;
+        }
+
+        .wf-btn-red {
+            border: 2px solid #fca5a5;
+            border-radius: 8px;
+            background: #fee;
+            text-align: center;
+            color: #c53030;
+            font-weight: 600;
+            font-size: 12px;
+            padding: 10px;
+        }
+
+        .wf-input {
+            border: 1.5px solid #ccc;
+            border-radius: 6px;
+            background: white;
+            padding: 10px 12px;
+            font-size: 11px;
+            color: #999;
+        }
+
+        .sidebar-wf {
+            width: 180px;
+            background: #e8ecf0;
+            min-height: 500px;
+            border-right: 1.5px solid #ccc;
+            padding: 16px 12px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 2px;
+        }
+
+        .sidebar-item.active {
+            background: #d0dff5;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .sidebar-icon {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+            border: 1px solid #aaa;
+            background: #ddd;
+            flex-shrink: 0;
+        }
+
+        .sidebar-icon.active {
+            border-color: #60a5fa;
+            background: #bfdbfe;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            min-height: 500px;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .flex-col {
+            flex-direction: column;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .justify-center {
+            justify-content: center;
+        }
+
+        .gap-2 {
+            gap: 8px;
+        }
+
+        .gap-3 {
+            gap: 12px;
+        }
+
+        .gap-4 {
+            gap: 16px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .mt-2 {
+            margin-top: 8px;
+        }
+
+        .mt-3 {
+            margin-top: 12px;
+        }
+
+        .mt-4 {
+            margin-top: 16px;
+        }
+
+        .mb-2 {
+            margin-bottom: 8px;
+        }
+
+        .mb-3 {
+            margin-bottom: 12px;
+        }
+
+        .mb-4 {
+            margin-bottom: 16px;
+        }
+
+        .p-3 {
+            padding: 12px;
+        }
+
+        .p-4 {
+            padding: 16px;
+        }
+
+        .w-full {
+            width: 100%;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .arrow {
+            color: #bbb;
+            font-size: 18px;
+        }
+
+        .table-wf {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table-wf th {
+            background: #f0f0f0;
+            padding: 8px 10px;
+            font-size: 10px;
+            text-align: left;
+            border-bottom: 1.5px solid #ddd;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .table-wf td {
+            padding: 8px 10px;
+            font-size: 11px;
+            border-bottom: 1px solid #eee;
+            color: #777;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .badge-green {
+            background: #dcfce7;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+
+        .badge-yellow {
+            background: #fef9c3;
+            color: #a16207;
+            border: 1px solid #fef08a;
+        }
+
+        .badge-gray {
+            background: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+        }
+
+        .badge-red {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .pipeline-step {
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 10px;
+            text-align: center;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-container">
+        <h1 class="page-title">Wireframe — Sistem Presensi Face Recognition</h1>
+        <p class="page-subtitle">Universitas Internasional Semen Indonesia (UISI) · Prototype Interface</p>
+
+        <div class="download-all-bar">
+            <p>📥 Download semua wireframe sekaligus sebagai PNG (resolusi tinggi)</p>
+            <button class="download-all-btn" onclick="downloadAll()">⬇ Download Semua (7 Gambar)</button>
+        </div>
+
+        <!-- ========== 1. LOGIN ========== -->
+        <div class="wireframe-wrapper">
+            <div class="wireframe-header">
+                <div>
+                    <div class="wireframe-label">1. Halaman Login</div>
+                    <div class="wireframe-desc">Autentikasi mahasiswa sebelum masuk sistem</div>
+                </div>
+                <button class="download-btn" onclick="downloadWireframe('wf-login', 'wireframe_1_login')">⬇ Download
+                    PNG</button>
+            </div>
+            <div class="wireframe" id="wf-login" style="min-height: 480px;">
+                <div class="flex" style="min-height: 480px;">
+                    <div
+                        style="width: 50%; background: #e8ecf0; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; border-right: 1.5px solid #ccc;">
+                        <div>
+                            <div class="flex items-center gap-2 mb-4">
+                                <div
+                                    style="width: 32px; height: 32px; border-radius: 6px; background: #f9a8a8; display: flex; align-items: center; justify-content: center;">
+                                    <span style="font-size: 8px; font-weight: 700; color: #c53030;">UISI</span>
+                                </div>
+                                <div>
+                                    <div style="font-size: 8px; color: #999;">UNIVERSITAS INTERNASIONAL</div>
+                                    <div style="font-size: 8px; color: #999;">SEMEN INDONESIA</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="font-size: 20px; font-weight: 700; color: #555; line-height: 1.3;">Sistem
+                                Presensi</div>
+                            <div style="font-size: 20px; font-weight: 700; color: #90b8f8; line-height: 1.3;">Face
+                                Recognition</div>
+                            <div style="font-size: 11px; color: #999; margin-top: 12px; line-height: 1.5;">Presensi
+                                berbasis pengenalan wajah menggunakan MobileFaceNet + ANN</div>
+                            <div style="margin-top: 20px;">
+                                <div class="flex items-center gap-2" style="margin-bottom: 10px;">
+                                    <div
+                                        style="width: 28px; height: 28px; border-radius: 6px; background: #d0dff5; display: flex; align-items: center; justify-content: center;">
+                                        <span style="font-size: 12px;">📷</span></div>
+                                    <div>
+                                        <div style="font-size: 10px; font-weight: 600; color: #555;">Real-time Face
+                                            Detection</div>
+                                        <div style="font-size: 9px; color: #aaa;">MTCNN</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2" style="margin-bottom: 10px;">
+                                    <div
+                                        style="width: 28px; height: 28px; border-radius: 6px; background: #d1fae5; display: flex; align-items: center; justify-content: center;">
+                                        <span style="font-size: 12px;">✓</span></div>
+                                    <div>
+                                        <div style="font-size: 10px; font-weight: 600; color: #555;">Akurasi 96.8%</div>
+                                        <div style="font-size: 9px; color: #aaa;">Random Search CV</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <div
+                                        style="width: 28px; height: 28px; border-radius: 6px; background: #e9d5ff; display: flex; align-items: center; justify-content: center;">
+                                        <span style="font-size: 12px;">⚡</span></div>
+                                    <div>
+                                        <div style="font-size: 10px; font-weight: 600; color: #555;">~45ms Inference
+                                        </div>
+                                        <div style="font-size: 9px; color: #aaa;">Per prediksi</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="font-size: 9px; color: #aaa;">© 2026 Departemen Informatika — UISI</div>
+                    </div>
+                    <div
+                        style="width: 50%; padding: 40px; display: flex; flex-direction: column; justify-content: center;">
+                        <div style="max-width: 300px; margin: 0 auto; width: 100%;">
+                            <div style="font-size: 18px; font-weight: 700; color: #444; margin-bottom: 4px;">Selamat
+                                Datang 👋</div>
+                            <div style="font-size: 11px; color: #999; margin-bottom: 24px;">Masuk ke sistem presensi
+                                perkuliahan</div>
+                            <div class="mb-3">
+                                <div style="font-size: 10px; color: #666; margin-bottom: 4px; font-weight: 500;">Email /
+                                    NIM</div>
+                                <div class="wf-input w-full">Masukkan email atau NIM</div>
+                            </div>
+                            <div class="mb-3">
+                                <div style="font-size: 10px; color: #666; margin-bottom: 4px; font-weight: 500;">
+                                    Password</div>
+                                <div class="wf-input w-full">Masukkan password</div>
+                            </div>
+                            <div class="flex" style="justify-content: space-between; margin-bottom: 16px;">
+                                <div class="flex items-center gap-2">
+                                    <div style="width: 12px; height: 12px; border: 1px solid #bbb; border-radius: 3px;">
+                                    </div><span style="font-size: 10px; color: #888;">Ingat saya</span>
+                                </div>
+                                <span style="font-size: 10px; color: #6b9eff;">Lupa password?</span>
+                            </div>
+                            <div class="wf-btn w-full">Masuk →</div>
+                            <div class="text-center mt-3" style="font-size: 10px; color: #999;">Belum terdaftar? <span
+                                    style="color: #6b9eff;">Hubungi Admin</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 2. DASHBOARD ========== -->
+        <div class="wireframe-wrapper">
+            <div class="wireframe-header">
+                <div>
+                    <div class="wireframe-label">2. Dashboard</div>
+                    <div class="wireframe-desc">Halaman utama — jadwal pertemuan + ringkasan model ML</div>
+                </div>
+                <button class="download-btn" onclick="downloadWireframe('wf-dashboard', 'wireframe_2_dashboard')">⬇
+                    Download PNG</button>
+            </div>
+            <div class="wireframe" id="wf-dashboard">
+                <div class="flex">
+                    <div class="sidebar-wf">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div style="width: 24px; height: 24px; border-radius: 4px; background: #f9a8a8;"></div>
+                            <div style="font-size: 8px; color: #999;">UISI</div>
+                        </div>
+                        <div class="sidebar-item active">
+                            <div class="sidebar-icon active"></div>Dashboard
+                        </div>
+                        <div style="font-size: 8px; color: #aaa; padding: 8px 10px; text-transform: uppercase;">Menu
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Presensi
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Enrollment
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Rekap
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Model
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Dispensasi
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Logout
+                        </div>
+                    </div>
+                    <div class="main-content">
+                        <div class="flex" style="justify-content: flex-end; margin-bottom: 16px;">
+                            <div class="flex items-center gap-2">
+                                <div>
+                                    <div style="font-size: 11px; color: #555; text-align: right;">Hi, <b>Andries
+                                            Nauvalentin R.</b></div>
+                                    <div style="font-size: 9px; color: #aaa;">02 Maret 2026 pukul 08:00</div>
+                                </div>
+                                <div class="wf-circle" style="width: 30px; height: 30px;"></div>
+                            </div>
+                        </div>
+                        <div class="wf-text-bold mb-3">Dashboard</div>
+                        <div class="wf-rect p-3 mb-3">
+                            <div class="wf-text-bold mb-2">Selamat datang di aplikasi Presensi Perkuliahan UISI</div>
+                            <div class="wf-line mb-2"></div>
+                            <div class="wf-text mb-2" style="font-weight: 600;">Pertemuan hari ini</div>
+                            <div class="wf-rect-green p-3 mb-2 flex"
+                                style="justify-content: space-between; align-items: center;">
+                                <div>
+                                    <div class="wf-text-bold">Internet of Things</div>
+                                    <div class="wf-text">08:00 - 10:30 · IF-7A · Ruang 3.01</div>
+                                </div>
+                                <span class="badge badge-green">Hadir</span>
+                            </div>
+                            <div style="border: 1.5px dashed #fef08a; border-radius: 6px; background: #fefce8; padding: 12px; margin-bottom: 8px;"
+                                class="flex" style="justify-content: space-between; align-items: center;">
+                                <div>
+                                    <div class="wf-text-bold">Metodologi Penelitian</div>
+                                    <div class="wf-text">13:00 - 15:30 · IF-7A · Ruang 2.05</div>
+                                </div>
+                                <span class="badge badge-yellow">Belum Presensi</span>
+                            </div>
+                            <div class="wf-rect p-3 flex" style="justify-content: space-between; align-items: center;">
+                                <div>
+                                    <div class="wf-text-bold">Deep Learning</div>
+                                    <div class="wf-text">16:00 - 18:30 · IF-7A · Ruang 3.02</div>
+                                </div>
+                                <span class="badge badge-gray">Mendatang</span>
+                            </div>
+                        </div>
+                        <div class="wf-rect p-3">
+                            <div class="wf-text-bold mb-3">📊 Ringkasan Model Machine Learning</div>
+                            <div class="grid-4">
+                                <div class="wf-rect-blue p-3 text-center">
+                                    <div style="font-size: 18px; font-weight: 700; color: #3b6fd4;">96.8%</div>
+                                    <div class="wf-text">Akurasi Model</div>
+                                </div>
+                                <div class="wf-rect-green p-3 text-center">
+                                    <div style="font-size: 18px; font-weight: 700; color: #15803d;">0.7</div>
+                                    <div class="wf-text">Threshold</div>
+                                </div>
+                                <div class="wf-rect p-3 text-center"
+                                    style="background: #faf5ff; border-color: #e9d5ff;">
+                                    <div style="font-size: 18px; font-weight: 700; color: #7c3aed;">900</div>
+                                    <div class="wf-text">Citra Training</div>
+                                </div>
+                                <div class="wf-rect p-3 text-center"
+                                    style="background: #fff7ed; border-color: #fed7aa;">
+                                    <div style="font-size: 18px; font-weight: 700; color: #c2410c;">30</div>
+                                    <div class="wf-text">Subjek</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 3. PRESENSI ========== -->
+        <div class="wireframe-wrapper">
+            <div class="wireframe-header">
+                <div>
+                    <div class="wireframe-label">3. Presensi (Core ML Page)</div>
+                    <div class="wireframe-desc">Pilih kelas → kamera selfie → verifikasi → hasil</div>
+                </div>
+                <button class="download-btn" onclick="downloadWireframe('wf-presensi', 'wireframe_3_presensi')">⬇
+                    Download PNG</button>
+            </div>
+            <div class="wireframe" id="wf-presensi">
+                <div class="flex">
+                    <div class="sidebar-wf">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div style="width: 24px; height: 24px; border-radius: 4px; background: #f9a8a8;"></div>
+                            <div style="font-size: 8px; color: #999;">UISI</div>
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Dashboard
+                        </div>
+                        <div style="font-size: 8px; color: #aaa; padding: 8px 10px; text-transform: uppercase;">Menu
+                        </div>
+                        <div class="sidebar-item active">
+                            <div class="sidebar-icon active"></div>Presensi
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Enrollment
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Rekap
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Model
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Dispensasi
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Logout
+                        </div>
+                    </div>
+                    <div class="main-content">
+                        <div class="wf-text-bold mb-2">Presensi</div>
+                        <div class="wf-text mb-3">Lakukan presensi dengan pengenalan wajah</div>
+                        <div class="grid-2" style="gap: 16px;">
+                            <div class="wf-rect p-4">
+                                <div class="wf-text mb-2" style="font-weight: 700; color: #3b6fd4;">Step 1: Pilih Kelas
+                                </div>
+                                <div class="wf-input w-full mb-2">-- Pilih Matakuliah --</div>
+                                <div class="wf-input w-full mb-2">Masukkan kode presensi</div>
+                                <div class="wf-btn w-full">🚀 Lanjut ke Presensi</div>
+                            </div>
+                            <div class="wf-rect p-4">
+                                <div class="wf-text mb-2" style="font-weight: 700; color: #3b6fd4;">Step 2: Kamera
+                                    Selfie</div>
+                                <div
+                                    style="width: 100%; height: 120px; background: #1a1a2e; border-radius: 8px; display: flex; align-items: center; justify-content: center; position: relative; margin-bottom: 10px;">
+                                    <div
+                                        style="width: 80px; height: 80px; border: 2px dashed #86efac; border-radius: 50%;">
+                                    </div>
+                                    <div
+                                        style="position: absolute; top: 6px; left: 50%; transform: translateX(-50%); font-size: 8px; color: #86efac; background: rgba(0,0,0,0.5); padding: 2px 8px; border-radius: 10px;">
+                                        🔴 LIVE</div>
+                                </div>
+                                <div
+                                    style="width: 40px; height: 40px; border-radius: 50%; background: #d0dff5; border: 2px solid #90b8f8; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+                                    <span style="font-size: 16px;">📸</span></div>
+                            </div>
+                            <div class="wf-rect p-4 text-center">
+                                <div class="wf-text mb-2" style="font-weight: 700; color: #3b6fd4;">Step 3: Processing
+                                </div>
+                                <div
+                                    style="width: 80px; height: 80px; background: #e8e8e8; border-radius: 8px; margin: 0 auto 10px; position: relative; border: 1.5px solid #ccc;">
+                                    <div
+                                        style="position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 50px; height: 60px; border: 2px solid #86efac; border-radius: 4px;">
+                                    </div>
+                                </div>
+                                <div style="text-align: left; max-width: 180px; margin: 0 auto;">
+                                    <div class="wf-text" style="color: #15803d;">✓ Deteksi wajah (MTCNN)</div>
+                                    <div class="wf-text" style="color: #15803d;">✓ Ekstrak fitur (MobileFaceNet)</div>
+                                    <div class="wf-text" style="color: #3b6fd4;">⟳ Klasifikasi (ANN)...</div>
+                                </div>
+                            </div>
+                            <div class="wf-rect p-4 text-center">
+                                <div class="wf-text mb-2" style="font-weight: 700; color: #3b6fd4;">Step 4: Hasil</div>
+                                <div style="display: flex; gap: 8px;">
+                                    <div class="wf-rect-green p-3" style="flex: 1;">
+                                        <div
+                                            style="width: 36px; height: 36px; border-radius: 50%; background: #dcfce7; border: 1.5px solid #86efac; margin: 0 auto 6px; display: flex; align-items: center; justify-content: center;">
+                                            <span style="color: #15803d;">✓</span></div>
+                                        <div
+                                            style="font-size: 10px; font-weight: 700; color: #15803d; margin-bottom: 4px;">
+                                            Hadir</div>
+                                        <div class="wf-text">Nama: Andries N.R.</div>
+                                        <div class="wf-text">NIM: 2021410100001</div>
+                                        <div class="wf-text" style="color: #15803d; font-weight: 600;">Conf: 0.987</div>
+                                    </div>
+                                    <div class="wf-rect-red p-3" style="flex: 1;">
+                                        <div
+                                            style="width: 36px; height: 36px; border-radius: 50%; background: #fef2f2; border: 1.5px solid #fca5a5; margin: 0 auto 6px; display: flex; align-items: center; justify-content: center;">
+                                            <span style="color: #dc2626;">✗</span></div>
+                                        <div
+                                            style="font-size: 10px; font-weight: 700; color: #dc2626; margin-bottom: 4px;">
+                                            Tidak Dikenali</div>
+                                        <div class="wf-text" style="color: #dc2626; font-weight: 600;">Conf: 0.582</div>
+                                        <div class="wf-text">(&lt; threshold 0.7)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 4. ENROLLMENT ========== -->
+        <div class="wireframe-wrapper">
+            <div class="wireframe-header">
+                <div>
+                    <div class="wireframe-label">4. Enrollment Wajah</div>
+                    <div class="wireframe-desc">Pendaftaran wajah — 30 citra per subjek</div>
+                </div>
+                <button class="download-btn" onclick="downloadWireframe('wf-enrollment', 'wireframe_4_enrollment')">⬇
+                    Download PNG</button>
+            </div>
+            <div class="wireframe" id="wf-enrollment">
+                <div class="flex">
+                    <div class="sidebar-wf">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div style="width: 24px; height: 24px; border-radius: 4px; background: #f9a8a8;"></div>
+                            <div style="font-size: 8px; color: #999;">UISI</div>
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Dashboard
+                        </div>
+                        <div style="font-size: 8px; color: #aaa; padding: 8px 10px; text-transform: uppercase;">Menu
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Presensi
+                        </div>
+                        <div class="sidebar-item active">
+                            <div class="sidebar-icon active"></div>Enrollment
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Rekap
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Model
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Dispensasi
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Logout
+                        </div>
+                    </div>
+                    <div class="main-content">
+                        <div class="wf-text-bold mb-2">Enrollment Wajah</div>
+                        <div class="wf-text mb-3">Daftarkan wajah — 30 foto dari berbagai sudut dan ekspresi</div>
+                        <div class="wf-rect p-4">
+                            <div class="grid-2" style="gap: 16px;">
+                                <div>
+                                    <div class="wf-text mb-2" style="font-weight: 700; color: #555;">Pilih Metode</div>
+                                    <div class="grid-2">
+                                        <div class="wf-rect-blue p-3 text-center">
+                                            <div
+                                                style="width: 36px; height: 36px; border-radius: 50%; background: #dbeafe; border: 1px solid #93c5fd; margin: 0 auto 6px;">
+                                            </div>
+                                            <div style="font-size: 10px; font-weight: 600;">Kamera</div>
+                                        </div>
+                                        <div class="wf-rect-green p-3 text-center">
+                                            <div
+                                                style="width: 36px; height: 36px; border-radius: 50%; background: #d1fae5; border: 1px solid #86efac; margin: 0 auto 6px;">
+                                            </div>
+                                            <div style="font-size: 10px; font-weight: 600;">Gallery</div>
+                                        </div>
+                                    </div>
+                                    <div class="wf-rect-blue p-3 mt-3" style="font-size: 10px;">
+                                        <div style="font-weight: 700; margin-bottom: 4px;">PETUNJUK:</div>
+                                        <div>• 30 foto wajah</div>
+                                        <div>• Variasi pose & ekspresi</div>
+                                        <div>• Pencahayaan cukup</div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="wf-text mb-2" style="font-weight: 700; color: #555;">Capture (Foto 15
+                                        dari 30)</div>
+                                    <div
+                                        style="width: 100%; height: 120px; background: #1a1a2e; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+                                        <div
+                                            style="width: 80px; height: 80px; border: 2px dashed #86efac; border-radius: 50%;">
+                                        </div>
+                                    </div>
+                                    <div class="flex" style="justify-content: space-between; margin-bottom: 4px;">
+                                        <span class="wf-text" style="font-weight: 600;">15/30 foto</span><span
+                                            class="wf-text">50%</span>
+                                    </div>
+                                    <div
+                                        style="width: 100%; height: 10px; background: #e5e7eb; border-radius: 5px; overflow: hidden;">
+                                        <div style="width: 50%; height: 100%; background: #90b8f8; border-radius: 5px;">
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-2 mt-2" style="justify-content: center;">
+                                        <div
+                                            style="width: 28px; height: 28px; border-radius: 4px; background: #ddd; border: 1px solid #86efac;">
+                                        </div>
+                                        <div
+                                            style="width: 28px; height: 28px; border-radius: 4px; background: #ddd; border: 1px solid #86efac;">
+                                        </div>
+                                        <div
+                                            style="width: 28px; height: 28px; border-radius: 4px; background: #ddd; border: 1px solid #86efac;">
+                                        </div>
+                                        <div
+                                            style="width: 28px; height: 28px; border-radius: 4px; background: #ddd; border: 1px solid #86efac;">
+                                        </div>
+                                        <div
+                                            style="width: 28px; height: 28px; border-radius: 4px; background: #ddd; border: 1px solid #86efac;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 5. REKAP ========== -->
+        <div class="wireframe-wrapper">
+            <div class="wireframe-header">
+                <div>
+                    <div class="wireframe-label">5. Rekap Kehadiran</div>
+                    <div class="wireframe-desc">Riwayat presensi dengan confidence score</div>
+                </div>
+                <button class="download-btn" onclick="downloadWireframe('wf-rekap', 'wireframe_5_rekap')">⬇ Download
+                    PNG</button>
+            </div>
+            <div class="wireframe" id="wf-rekap">
+                <div class="flex">
+                    <div class="sidebar-wf">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div style="width: 24px; height: 24px; border-radius: 4px; background: #f9a8a8;"></div>
+                            <div style="font-size: 8px; color: #999;">UISI</div>
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Dashboard
+                        </div>
+                        <div style="font-size: 8px; color: #aaa; padding: 8px 10px; text-transform: uppercase;">Menu
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Presensi
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Enrollment
+                        </div>
+                        <div class="sidebar-item active">
+                            <div class="sidebar-icon active"></div>Rekap
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Model
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Dispensasi
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Logout
+                        </div>
+                    </div>
+                    <div class="main-content">
+                        <div class="wf-text-bold mb-2">Rekap Kehadiran</div>
+                        <div class="wf-text mb-3">Riwayat presensi dengan confidence score</div>
+                        <div class="grid-4 mb-3">
+                            <div class="wf-rect p-3 text-center">
+                                <div style="font-size: 16px; font-weight: 700; color: #3b6fd4;">10</div>
+                                <div class="wf-text">Total</div>
+                            </div>
+                            <div class="wf-rect p-3 text-center">
+                                <div style="font-size: 16px; font-weight: 700; color: #15803d;">8</div>
+                                <div class="wf-text">Dikenali</div>
+                            </div>
+                            <div class="wf-rect p-3 text-center">
+                                <div style="font-size: 16px; font-weight: 700; color: #dc2626;">2</div>
+                                <div class="wf-text">Tidak Dikenali</div>
+                            </div>
+                            <div class="wf-rect p-3 text-center">
+                                <div style="font-size: 16px; font-weight: 700; color: #7c3aed;">0.891</div>
+                                <div class="wf-text">Avg Confidence</div>
+                            </div>
+                        </div>
+                        <div class="wf-rect p-3 mb-3" style="background: #fff7ed; border-color: #fed7aa;">
+                            <div class="wf-text">⚠ Threshold: <b>0.7</b> — Confidence &lt; 0.7 = <b
+                                    style="color:#dc2626;">Tidak Dikenali</b></div>
+                        </div>
+                        <div class="wf-rect" style="overflow: hidden;">
+                            <table class="table-wf">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>NIM</th>
+                                        <th>Nama</th>
+                                        <th>Matakuliah</th>
+                                        <th>Waktu</th>
+                                        <th>Confidence</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>2021410100001</td>
+                                        <td>Andries N.R.</td>
+                                        <td>IoT</td>
+                                        <td>02 Mar, 08:12</td>
+                                        <td style="color:#15803d; font-weight:600;">0.987</td>
+                                        <td><span class="badge badge-green">Hadir</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>2021410100002</td>
+                                        <td>Budi Santoso</td>
+                                        <td>IoT</td>
+                                        <td>02 Mar, 08:15</td>
+                                        <td style="color:#15803d; font-weight:600;">0.943</td>
+                                        <td><span class="badge badge-green">Hadir</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>2021410100005</td>
+                                        <td>Eka Putri</td>
+                                        <td>IoT</td>
+                                        <td>02 Mar, 08:22</td>
+                                        <td style="color:#dc2626; font-weight:600;">0.654</td>
+                                        <td><span class="badge badge-red">Tidak Dikenali</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>...</td>
+                                        <td>...</td>
+                                        <td>...</td>
+                                        <td>...</td>
+                                        <td>...</td>
+                                        <td>...</td>
+                                        <td>...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 6. MODEL ========== -->
+        <div class="wireframe-wrapper">
+            <div class="wireframe-header">
+                <div>
+                    <div class="wireframe-label">6. Model Monitoring</div>
+                    <div class="wireframe-desc">Arsitektur dan performa model pengenalan wajah</div>
+                </div>
+                <button class="download-btn" onclick="downloadWireframe('wf-model', 'wireframe_6_model')">⬇ Download
+                    PNG</button>
+            </div>
+            <div class="wireframe" id="wf-model">
+                <div class="flex">
+                    <div class="sidebar-wf">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div style="width: 24px; height: 24px; border-radius: 4px; background: #f9a8a8;"></div>
+                            <div style="font-size: 8px; color: #999;">UISI</div>
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Dashboard
+                        </div>
+                        <div style="font-size: 8px; color: #aaa; padding: 8px 10px; text-transform: uppercase;">Menu
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Presensi
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Enrollment
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Rekap
+                        </div>
+                        <div class="sidebar-item active">
+                            <div class="sidebar-icon active"></div>Model
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Dispensasi
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Logout
+                        </div>
+                    </div>
+                    <div class="main-content">
+                        <div class="wf-text-bold mb-2">Model Monitoring</div>
+                        <div class="wf-text mb-3">Arsitektur dan performa model</div>
+                        <div class="wf-rect p-3 mb-3">
+                            <div class="wf-text-bold mb-3">Arsitektur Model</div>
+                            <div class="grid-2">
+                                <div class="wf-rect-blue p-3">
+                                    <div class="wf-text"
+                                        style="text-transform: uppercase; font-weight: 600; font-size: 9px;">Backbone
+                                    </div>
+                                    <div style="font-size: 14px; font-weight: 700; color: #3b6fd4;">MobileFaceNet</div>
+                                    <div class="wf-text">Pre-trained, frozen · 128-dim embedding</div>
+                                </div>
+                                <div class="wf-rect-green p-3">
+                                    <div class="wf-text"
+                                        style="text-transform: uppercase; font-weight: 600; font-size: 9px;">Classifier
+                                    </div>
+                                    <div style="font-size: 14px; font-weight: 700; color: #15803d;">ANN</div>
+                                    <div class="wf-text">Random Search CV · 128 → 30 kelas</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="wf-rect p-3 mb-3">
+                            <div class="wf-text-bold mb-3">Pipeline Pengenalan Wajah</div>
+                            <div class="flex items-center" style="gap: 6px; flex-wrap: wrap;">
+                                <div class="pipeline-step" style="background: #f1f5f9; border: 1px solid #cbd5e1;">📷
+                                    Input</div>
+                                <span class="arrow">→</span>
+                                <div class="pipeline-step"
+                                    style="background: #eff6ff; border: 1px solid #bfdbfe; color: #2563eb;">🔍 MTCNN
+                                </div>
+                                <span class="arrow">→</span>
+                                <div class="pipeline-step"
+                                    style="background: #faf5ff; border: 1px solid #e9d5ff; color: #7c3aed;">🧠
+                                    MobileFaceNet</div>
+                                <span class="arrow">→</span>
+                                <div class="pipeline-step"
+                                    style="background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d;">🎯 ANN</div>
+                                <span class="arrow">→</span>
+                                <div class="pipeline-step"
+                                    style="background: #fff7ed; border: 1px solid #fed7aa; color: #c2410c;">✅ Hasil
+                                </div>
+                            </div>
+                        </div>
+                        <div class="wf-rect p-3 mb-3">
+                            <div class="wf-text-bold mb-3">Performa Model</div>
+                            <div class="grid-3">
+                                <div class="wf-rect p-3 text-center">
+                                    <div style="font-size: 16px; font-weight: 700;">96.8% ± 1.2%</div>
+                                    <div class="wf-text">Akurasi CV</div>
+                                </div>
+                                <div class="wf-rect p-3 text-center">
+                                    <div style="font-size: 16px; font-weight: 700;">97.1%</div>
+                                    <div class="wf-text">Precision</div>
+                                </div>
+                                <div class="wf-rect p-3 text-center">
+                                    <div style="font-size: 16px; font-weight: 700;">96.5%</div>
+                                    <div class="wf-text">Recall</div>
+                                </div>
+                                <div class="wf-rect p-3 text-center">
+                                    <div style="font-size: 16px; font-weight: 700;">96.7%</div>
+                                    <div class="wf-text">F1-Score</div>
+                                </div>
+                                <div class="wf-rect p-3 text-center">
+                                    <div style="font-size: 16px; font-weight: 700; color: #c2410c;">0.7</div>
+                                    <div class="wf-text">Threshold</div>
+                                </div>
+                                <div class="wf-rect p-3 text-center">
+                                    <div style="font-size: 16px; font-weight: 700;">~45ms</div>
+                                    <div class="wf-text">Inference Time</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="wf-rect" style="overflow: hidden;">
+                            <div class="p-3 wf-text-bold">Hyperparameter Terbaik</div>
+                            <table class="table-wf">
+                                <thead>
+                                    <tr>
+                                        <th>Parameter</th>
+                                        <th>Nilai</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Hidden Layers</td>
+                                        <td>(256, 128, 64)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Activation</td>
+                                        <td>ReLU</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Solver</td>
+                                        <td>Adam</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Learning Rate</td>
+                                        <td>0.001</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Batch Size</td>
+                                        <td>32</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 7. DISPENSASI ========== -->
+        <div class="wireframe-wrapper">
+            <div class="wireframe-header">
+                <div>
+                    <div class="wireframe-label">7. Dispensasi</div>
+                    <div class="wireframe-desc">Fitur operasional kampus — pengajuan dispensasi kehadiran</div>
+                </div>
+                <button class="download-btn" onclick="downloadWireframe('wf-dispensasi', 'wireframe_7_dispensasi')">⬇
+                    Download PNG</button>
+            </div>
+            <div class="wireframe" id="wf-dispensasi">
+                <div class="flex">
+                    <div class="sidebar-wf">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div style="width: 24px; height: 24px; border-radius: 4px; background: #f9a8a8;"></div>
+                            <div style="font-size: 8px; color: #999;">UISI</div>
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Dashboard
+                        </div>
+                        <div style="font-size: 8px; color: #aaa; padding: 8px 10px; text-transform: uppercase;">Menu
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Presensi
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Enrollment
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Rekap
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Model
+                        </div>
+                        <div class="sidebar-item active">
+                            <div class="sidebar-icon active"></div>Dispensasi
+                        </div>
+                        <div class="sidebar-item">
+                            <div class="sidebar-icon"></div>Logout
+                        </div>
+                    </div>
+                    <div class="main-content">
+                        <div class="flex"
+                            style="justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                            <div>
+                                <div class="wf-text-bold">Dispensasi</div>
+                                <div class="wf-text">Pengajuan dispensasi kehadiran</div>
+                            </div>
+                            <div class="wf-btn-red" style="font-size: 10px; padding: 6px 12px;">+ Ajukan Dispensasi
+                            </div>
+                        </div>
+                        <div class="wf-rect" style="overflow: hidden;">
+                            <table class="table-wf">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Matakuliah</th>
+                                        <th>Pertemuan</th>
+                                        <th>Alasan</th>
+                                        <th>Status</th>
+                                        <th>Tanggal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Internet of Things</td>
+                                        <td>7</td>
+                                        <td>Izin sakit</td>
+                                        <td><span class="badge badge-green">Approved</span></td>
+                                        <td>2025-12-01</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Deep Learning</td>
+                                        <td>5</td>
+                                        <td>Kegiatan kampus</td>
+                                        <td><span class="badge badge-yellow">Pending</span></td>
+                                        <td>2025-11-28</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function downloadWireframe(elementId, filename) {
+            const el = document.getElementById(elementId);
+            const btn = event.target.closest('.download-btn');
+            btn.textContent = '⏳ Generating...';
+            btn.classList.add('downloading');
+
+            try {
+                const canvas = await html2canvas(el, {
+                    scale: 3,
+                    useCORS: true,
+                    backgroundColor: '#ffffff',
+                    logging: false,
+                });
+
+                const link = document.createElement('a');
+                link.download = filename + '.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            } catch (err) {
+                alert('Error: ' + err.message);
+            }
+
+            btn.innerHTML = '⬇ Download PNG';
+            btn.classList.remove('downloading');
+        }
+
+        async function downloadAll() {
+            const btn = event.target;
+            const wireframes = [
+                { id: 'wf-login', name: 'wireframe_1_login' },
+                { id: 'wf-dashboard', name: 'wireframe_2_dashboard' },
+                { id: 'wf-presensi', name: 'wireframe_3_presensi' },
+                { id: 'wf-enrollment', name: 'wireframe_4_enrollment' },
+                { id: 'wf-rekap', name: 'wireframe_5_rekap' },
+                { id: 'wf-model', name: 'wireframe_6_model' },
+                { id: 'wf-dispensasi', name: 'wireframe_7_dispensasi' },
+            ];
+
+            btn.textContent = '⏳ Downloading 0/' + wireframes.length + '...';
+            btn.disabled = true;
+
+            for (let i = 0; i < wireframes.length; i++) {
+                btn.textContent = '⏳ Downloading ' + (i + 1) + '/' + wireframes.length + '...';
+                const el = document.getElementById(wireframes[i].id);
+                try {
+                    const canvas = await html2canvas(el, {
+                        scale: 3,
+                        useCORS: true,
+                        backgroundColor: '#ffffff',
+                        logging: false,
+                    });
+                    const link = document.createElement('a');
+                    link.download = wireframes[i].name + '.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                    await new Promise(r => setTimeout(r, 500));
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+
+            btn.textContent = '✅ Selesai! Download lagi?';
+            btn.disabled = false;
+            setTimeout(() => { btn.textContent = '⬇ Download Semua (7 Gambar)'; }, 3000);
+        }
+    </script>
+
+</body>
+
+</html>

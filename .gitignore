@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+.venv_new/
+venv/
+*.egg-info/
+
+# Environment
+.env
+backend/.env
+
+# Node
+node_modules/
+.next/
+out/
+
+# Model files (besar, simpan terpisah)
+backend/app/ml/models/*.onnx
+backend/app/ml/models/*.pkl
+
+# Test scripts
+backend/test_e2e.py
+backend/test_predict.py
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Output Kaggle (sudah ada di Kaggle)
+Output Kaggle/
+
+# InsightFace cache
+.insightface/

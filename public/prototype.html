@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prototype Screenshots - Sistem Presensi Face Recognition UISI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 40px;
+        }
+
+        .download-all-bar {
+            background: white;
+            border: 2px solid #3b82f6;
+            border-radius: 12px;
+            padding: 16px 24px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+        }
+
+        .download-all-bar p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .download-all-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .download-all-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+        }
+
+        .download-all-btn:disabled {
+            background: #9ca3af;
+            cursor: wait;
+        }
+
+        .screenshot-wrapper {
+            margin-bottom: 48px;
+        }
+
+        .screenshot-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 12px;
+        }
+
+        .screenshot-label {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .screenshot-desc {
+            font-size: 13px;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        .screenshot-card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transition: box-shadow 0.2s;
+        }
+
+        .screenshot-card:hover {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .screenshot-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .download-btn {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-container">
+        <h1 class="page-title">Prototype — Sistem Presensi Face Recognition</h1>
+        <p class="page-subtitle">Universitas Internasional Semen Indonesia (UISI) · Screenshot Antarmuka</p>
+
+        <div class="download-all-bar">
+            <p>📥 Download semua screenshot prototype sekaligus</p>
+            <button class="download-all-btn" id="downloadAllBtn" onclick="downloadAll()">⬇ Download Semua (9
+                Gambar)</button>
+        </div>
+
+        <div class="screenshot-wrapper">
+            <div class="screenshot-header">
+                <div>
+                    <div class="screenshot-label">1. Halaman Login</div>
+                    <div class="screenshot-desc">Split-screen: branding UISI (kiri) + form login (kanan) — autentikasi
+                        mahasiswa</div>
+                </div>
+                <button class="download-btn" onclick="dl('ss_1_login.png','prototype_1_login.png')">⬇ Download
+                    PNG</button>
+            </div>
+            <div class="screenshot-card"><img src="/ss_1_login.png" alt="Login Page" loading="lazy" /></div>
+        </div>
+
+        <div class="screenshot-wrapper">
+            <div class="screenshot-header">
+                <div>
+                    <div class="screenshot-label">2. Dashboard</div>
+                    <div class="screenshot-desc">Jadwal pertemuan hari ini + Ringkasan Model ML (akurasi 96.8%,
+                        threshold 0.7, 900 citra, 30 subjek)</div>
+                </div>
+                <button class="download-btn" onclick="dl('ss_2_dashboard.png','prototype_2_dashboard.png')">⬇ Download
+                    PNG</button>
+            </div>
+            <div class="screenshot-card"><img src="/ss_2_dashboard.png" alt="Dashboard" loading="lazy" /></div>
+        </div>
+
+        <div class="screenshot-wrapper">
+            <div class="screenshot-header">
+                <div>
+                    <div class="screenshot-label">3a. Presensi — Pilih Kelas</div>
+                    <div class="screenshot-desc">Step 1: Pilih matakuliah dan masukkan kode presensi</div>
+                </div>
+                <button class="download-btn"
+                    onclick="dl('ss_3_presensi_select.png','prototype_3a_presensi_select.png')">⬇ Download PNG</button>
+            </div>
+            <div class="screenshot-card"><img src="/ss_3_presensi_select.png" alt="Presensi - Select" loading="lazy" />
+            </div>
+        </div>
+
+        <div class="screenshot-wrapper">
+            <div class="screenshot-header">
+                <div>
+                    <div class="screenshot-label">3b. Presensi — Form Terisi</div>
+                    <div class="screenshot-desc">Step 1 (terisi): Matakuliah dipilih, kode dimasukkan, tombol "Lanjut"
+                        aktif</div>
+                </div>
+                <button class="download-btn"
+                    onclick="dl('ss_4_presensi_filled.png','prototype_3b_presensi_filled.png')">⬇ Download PNG</button>
+            </div>
+            <div class="screenshot-card"><img src="/ss_4_presensi_filled.png" alt="Presensi - Filled" loading="lazy" />
+            </div>
+        </div>
+
+        <div class="screenshot-wrapper">
+            <div class="screenshot-header">
+                <div>
+                    <div class="screenshot-label">3c. Presensi — Kamera Selfie</div>
+                    <div class="screenshot-desc">Step 2: Live camera + face guide overlay + tombol capture selfie</div>
+                </div>
+                <button class="download-btn"
+                    onclick="dl('ss_5_presensi_camera.png','prototype_3c_presensi_camera.png')">⬇ Download PNG</button>
+            </div>
+            <div class="screenshot-card"><img src="/ss_5_presensi_camera.png" alt="Presensi - Camera" loading="lazy" />
+            </div>
+        </div>
+
+        <div class="screenshot-wrapper">
+            <div class="screenshot-header">
+                <div>
+                    <div class="screenshot-label">4. Enrollment Wajah</div>
+                    <div class="screenshot-desc">Pendaftaran wajah mahasiswa — pilih metode kamera/gallery, 30 citra per
+                        subjek</div>
+                </div>
+                <button class="download-btn" onclick="dl('ss_6_enrollment.png','prototype_4_enrollment.png')">⬇ Download
+                    PNG</button>
+            </div>
+            <div class="screenshot-card"><img src="/ss_6_enrollment.png" alt="Enrollment" loading="lazy" /></div>
+        </div>
+
+        <div class="screenshot-wrapper">
+            <div class="screenshot-header">
+                <div>
+                    <div class="screenshot-label">5. Rekap Kehadiran</div>
+                    <div class="screenshot-desc">Tabel riwayat presensi — NIM, Nama, Waktu, Confidence Score, Status
+                        (threshold 0.7)</div>
+                </div>
+                <button class="download-btn" onclick="dl('ss_7_rekap.png','prototype_5_rekap.png')">⬇ Download
+                    PNG</button>
+            </div>
+            <div class="screenshot-card"><img src="/ss_7_rekap.png" alt="Rekap" loading="lazy" /></div>
+        </div>
+
+        <div class="screenshot-wrapper">
+            <div class="screenshot-header">
+                <div>
+                    <div class="screenshot-label">6. Model Monitoring</div>
+                    <div class="screenshot-desc">Arsitektur (MobileFaceNet + ANN), Pipeline, Performa (akurasi CV,
+                        precision, recall, F1), Hyperparameter</div>
+                </div>
+                <button class="download-btn" onclick="dl('ss_8_model.png','prototype_6_model.png')">⬇ Download
+                    PNG</button>
+            </div>
+            <div class="screenshot-card"><img src="/ss_8_model.png" alt="Model" loading="lazy" /></div>
+        </div>
+
+        <div class="screenshot-wrapper">
+            <div class="screenshot-header">
+                <div>
+                    <div class="screenshot-label">7. Dispensasi</div>
+                    <div class="screenshot-desc">Pengajuan dispensasi kehadiran — form + status approval</div>
+                </div>
+                <button class="download-btn" onclick="dl('ss_9_dispensasi.png','prototype_7_dispensasi.png')">⬇ Download
+                    PNG</button>
+            </div>
+            <div class="screenshot-card"><img src="/ss_9_dispensasi.png" alt="Dispensasi" loading="lazy" /></div>
+        </div>
+    </div>
+
+    <script>
+        function dl(src, filename) {
+            const link = document.createElement('a');
+            link.href = '/' + src;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        async function downloadAll() {
+            const btn = document.getElementById('downloadAllBtn');
+            const files = [
+                { src: 'ss_1_login.png', name: 'prototype_1_login.png' },
+                { src: 'ss_2_dashboard.png', name: 'prototype_2_dashboard.png' },
+                { src: 'ss_3_presensi_select.png', name: 'prototype_3a_presensi_select.png' },
+                { src: 'ss_4_presensi_filled.png', name: 'prototype_3b_presensi_filled.png' },
+                { src: 'ss_5_presensi_camera.png', name: 'prototype_3c_presensi_camera.png' },
+                { src: 'ss_6_enrollment.png', name: 'prototype_4_enrollment.png' },
+                { src: 'ss_7_rekap.png', name: 'prototype_5_rekap.png' },
+                { src: 'ss_8_model.png', name: 'prototype_6_model.png' },
+                { src: 'ss_9_dispensasi.png', name: 'prototype_7_dispensasi.png' },
+            ];
+            btn.disabled = true;
+            for (let i = 0; i < files.length; i++) {
+                btn.textContent = '⏳ ' + (i + 1) + '/' + files.length + '...';
+                dl(files[i].src, files[i].name);
+                await new Promise(r => setTimeout(r, 600));
+            }
+            btn.textContent = '✅ Selesai!';
+            btn.disabled = false;
+            setTimeout(() => { btn.textContent = '⬇ Download Semua (9 Gambar)'; }, 3000);
+        }
+    </script>
+</body>
+
+</html>
