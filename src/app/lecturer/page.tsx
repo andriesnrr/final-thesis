@@ -76,7 +76,7 @@ export default function LecturerPage() {
     if (!session) return;
     try {
       const res = await api.getVerification(session.id);
-      setVerif(res.data);
+      setVerif(res.data as VerifRow[]);
       setVerifSum(res.summary);
     } catch { /* not yet available */ }
   }, [session]);
