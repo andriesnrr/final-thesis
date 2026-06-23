@@ -16,9 +16,9 @@ node_modules/
 .next/
 out/
 
-# Model files (besar, simpan terpisah)
-backend/app/ml/models/*.onnx
-backend/app/ml/models/*.pkl
+# Model files (besar, simpan terpisah - diaktifkan atas permintaan user)
+# backend/app/ml/models/*.onnx
+# backend/app/ml/models/*.pkl
 
 # Test scripts
 backend/test_e2e.py
@@ -40,3 +40,6 @@ Output Kaggle/
 
 # InsightFace cache
 .insightface/
+
+# Frontend env (sensitif)
+.env.local
