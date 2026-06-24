@@ -30,12 +30,20 @@ export default function ModelPage() {
   ];
 
   const metrics = [
-    { label: "Test Accuracy", value: "98.7%", color: "#70d7c7" },
-    { label: "Precision", value: "98.4%", color: "#a3efe2" },
-    { label: "Recall", value: "98.1%", color: "#a3efe2" },
-    { label: "F1-Score", value: "98.2%", color: "#a3efe2" },
+    { label: "Test Accuracy", value: "94.52%", color: "#70d7c7" },
+    { label: "Precision", value: "95.47%", color: "#a3efe2" },
+    { label: "Recall", value: "94.52%", color: "#a3efe2" },
+    { label: "F1-Score", value: "94.53%", color: "#a3efe2" },
     { label: "FP=0 Threshold", value: health ? `${(health.threshold * 100).toFixed(1)}%` : "—", color: "#f6c177" },
     { label: "Subjects", value: "30", color: "#6f8791" },
+  ];
+
+  const folds = [
+    { fold: 1, acc: "93.01%", precision: "94.20%", recall: "93.01%", f1: "92.90%" },
+    { fold: 2, acc: "94.09%", precision: "94.98%", recall: "94.09%", f1: "94.06%" },
+    { fold: 3, acc: "93.55%", precision: "95.35%", recall: "93.55%", f1: "93.73%" },
+    { fold: 4, acc: "96.77%", precision: "97.08%", recall: "96.77%", f1: "96.76%" },
+    { fold: 5, acc: "95.16%", precision: "95.74%", recall: "95.16%", f1: "95.22%" },
   ];
 
   return (
@@ -91,6 +99,38 @@ export default function ModelPage() {
                 <p className="text-[10px] mt-0.5" style={{ color: "#4a6370" }}>{m.label}</p>
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* CV fold results */}
+        <div className="rounded-2xl p-5 border" style={{ background: "rgba(255,255,255,.04)", borderColor: "rgba(255,255,255,.09)" }}>
+          <h2 className="font-bold text-sm mb-4" style={{ color: "#eef8f6" }}>Stratified 5-Fold Cross-Validation</h2>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left" style={{ minWidth: 400 }}>
+              <thead className="border-b" style={{ borderColor: "rgba(255,255,255,.07)" }}>
+                <tr>{["Fold","Accuracy","Precision","Recall","F1-Score"].map(h => (
+                  <th key={h} className="pb-2 text-xs font-bold uppercase tracking-wider" style={{ color: "#4a6370" }}>{h}</th>
+                ))}</tr>
+              </thead>
+              <tbody>
+                {folds.map(r => (
+                  <tr key={r.fold} className="border-b" style={{ borderColor: "rgba(255,255,255,.05)" }}>
+                    <td className="py-2.5 text-xs font-bold" style={{ color: "#6f8791" }}>Fold {r.fold}</td>
+                    <td className="py-2.5 text-sm font-bold" style={{ color: "#70d7c7" }}>{r.acc}</td>
+                    <td className="py-2.5 text-sm" style={{ color: "#a3efe2" }}>{r.precision}</td>
+                    <td className="py-2.5 text-sm" style={{ color: "#a3efe2" }}>{r.recall}</td>
+                    <td className="py-2.5 text-sm" style={{ color: "#a3efe2" }}>{r.f1}</td>
+                  </tr>
+                ))}
+                <tr>
+                  <td className="pt-3 text-xs font-bold" style={{ color: "#f6c177" }}>Mean</td>
+                  <td className="pt-3 text-sm font-bold" style={{ color: "#f6c177" }}>94.52%</td>
+                  <td className="pt-3 text-sm font-bold" style={{ color: "#f6c177" }}>95.47%</td>
+                  <td className="pt-3 text-sm font-bold" style={{ color: "#f6c177" }}>94.52%</td>
+                  <td className="pt-3 text-sm font-bold" style={{ color: "#f6c177" }}>94.53%</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
